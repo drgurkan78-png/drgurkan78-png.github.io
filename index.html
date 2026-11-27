@@ -4244,6 +4244,46 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
+
+
+    if (ilkKart) {
+    var balonKart = ilkKart.cloneNode(true);
+
+    var balonBaslik = balonKart.querySelector("h2, h3, h4");
+    if (balonBaslik) {
+      balonBaslik.textContent = "Koroner İlaçlı Balonlar: Stent Bırakmadan Tedavi Mümkün mü?";
+    }
+
+    var balonOzet = balonKart.querySelector("p");
+    if (balonOzet) {
+      balonOzet.textContent = "Damarda kalıcı metal bırakmadan (leave nothing behind) darlık tedavisi: İlaç kaplı balonların endikasyonları ve güncel kanıtlar.";
+    }
+
+    var balonElemanlar = balonKart.querySelectorAll("span, div, time, small, a, button");
+    for (var m = 0; m < balonElemanlar.length; m++) {
+      if (balonElemanlar[m].children.length === 0 && balonElemanlar[m].textContent.indexOf("Ekim 2026") !== -1) {
+        balonElemanlar[m].textContent = balonElemanlar[m].textContent.replace("Ekim 2026", "27 Kasım 2026");
+      }
+    }
+
+    var balonLinkler = balonKart.querySelectorAll("a, button");
+    for (var n = 0; n < balonLinkler.length; n++) {
+      if (balonLinkler[n].tagName === "A") {
+        balonLinkler[n].setAttribute("href", "ilacli-balon.html");
+      }
+      balonLinkler[n].removeAttribute("data-modal");
+      balonLinkler[n].removeAttribute("data-target");
+      balonLinkler[n].removeAttribute("onclick");
+    }
+
+    balonKart.style.cursor = "pointer";
+    balonKart.addEventListener("click", function() {
+      window.location.href = "ilacli-balon.html";
+    });
+
+    ilkKart.parentNode.insertBefore(balonKart, ilkKart.parentNode.firstElementChild);
+  }
+
     if (ilkKart) {
         var yeniKart = ilkKart.cloneNode(true);
 
